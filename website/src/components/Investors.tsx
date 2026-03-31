@@ -68,7 +68,7 @@ export default function Investors() {
             {
               icon: Briefcase,
               title: 'Platform Play',
-              desc: 'Phase 4 opens Appliance APIs, wearable integration, and B2B health insurer/employer pipelines. From product to platform.',
+              desc: 'Phase 4 opens Appliance APIs, smartwatch health integration (Apple Watch, Samsung, Garmin, Fitbit), and B2B health insurer/employer pipelines. From product to platform.',
             },
           ].map((card, i) => (
             <motion.div

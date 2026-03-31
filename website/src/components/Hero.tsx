@@ -4,9 +4,14 @@ import { motion } from 'framer-motion';
 import {
   ArrowRight,
   Sparkles,
-  ShieldCheck,
-  Zap,
+  Camera,
+  Brain,
+  ShoppingCart,
   TrendingDown,
+  Zap,
+  ShieldCheck,
+  Watch,
+  ChefHat,
 } from 'lucide-react';
 
 export default function Hero() {
@@ -33,7 +38,7 @@ export default function Hero() {
           >
             <Sparkles className="w-4 h-4 text-culina-400" />
             <span className="text-sm text-dark-200">
-              The World&apos;s First Autonomous Kitchen Intelligence Platform
+              AI-Powered Kitchen Intelligence — Cameras + Smartwatch + AI
             </span>
           </motion.div>
 
@@ -44,23 +49,54 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-extrabold tracking-tight leading-[0.95] mb-6"
           >
-            Stop managing{' '}
+            Your kitchen{' '}
             <br className="hidden sm:block" />
-            your kitchen.{' '}
+            runs itself.{' '}
             <br />
-            <span className="gradient-text">Let it manage you.</span>
+            <span className="gradient-text">You just eat.</span>
           </motion.h1>
 
-          {/* Subheadline */}
+          {/* Subheadline — CLEAR explanation */}
           <motion.p
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-lg sm:text-xl text-dark-300 max-w-2xl mx-auto mb-10 leading-relaxed"
+            className="text-lg sm:text-xl text-dark-300 max-w-2xl mx-auto mb-8 leading-relaxed"
           >
-            Culina knows what&apos;s in your fridge, what&apos;s expiring, what you should eat, 
-            and automatically orders what you need. Zero waste. Zero stress. Zero planning.
+            Culina puts cameras in your fridge &amp; pantry to see every item you have. 
+            It connects to your smartwatch to know how active you are. 
+            Then AI plans meals, tracks nutrition, and orders groceries — <strong className="text-white">all automatically</strong>.
           </motion.p>
+
+          {/* Visual Flow — shows EXACTLY what Culina does */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.25 }}
+            className="max-w-3xl mx-auto mb-10"
+          >
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-0">
+              {[
+                { icon: Camera, label: 'Cameras see\nyour food', color: 'text-blue-400', bg: 'bg-blue-500/10' },
+                { icon: Watch, label: 'Watch tracks\nyour health', color: 'text-purple-400', bg: 'bg-purple-500/10' },
+                { icon: Brain, label: 'AI plans\nyour meals', color: 'text-amber-400', bg: 'bg-amber-500/10' },
+                { icon: ChefHat, label: 'You cook\n& enjoy', color: 'text-culina-400', bg: 'bg-culina-500/10' },
+                { icon: ShoppingCart, label: 'Auto-orders\nwhat\'s needed', color: 'text-rose-400', bg: 'bg-rose-500/10' },
+              ].map((step, i) => (
+                <div key={i} className="flex items-center gap-0">
+                  <div className="flex flex-col items-center gap-2">
+                    <div className={`w-14 h-14 rounded-2xl ${step.bg} flex items-center justify-center`}>
+                      <step.icon className={`w-6 h-6 ${step.color}`} />
+                    </div>
+                    <span className="text-[11px] text-dark-300 text-center whitespace-pre-line leading-tight">{step.label}</span>
+                  </div>
+                  {i < 4 && (
+                    <ArrowRight className="w-4 h-4 text-dark-600 mx-2 sm:mx-3 hidden sm:block" />
+                  )}
+                </div>
+              ))}
+            </div>
+          </motion.div>
 
           {/* CTAs */}
           <motion.div
@@ -70,7 +106,7 @@ export default function Hero() {
             className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
           >
             <a href="#waitlist" className="btn-primary text-lg !py-5 !px-10">
-              Join the Waitlist
+              Join the Waitlist — It&apos;s Free
               <ArrowRight className="w-5 h-5" />
             </a>
             <a href="#how-it-works" className="btn-secondary text-lg !py-5 !px-10">
@@ -83,7 +119,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto"
+            className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto"
           >
             {[
               {
@@ -104,14 +140,20 @@ export default function Hero() {
                 label: 'Monthly Savings',
                 color: 'text-blue-400',
               },
+              {
+                icon: Watch,
+                value: '24/7',
+                label: 'Health Sync',
+                color: 'text-purple-400',
+              },
             ].map((stat, i) => (
               <div
                 key={i}
-                className="glass rounded-2xl p-6 text-center hover:bg-white/[0.07] transition-all duration-300"
+                className="glass rounded-2xl p-5 text-center hover:bg-white/[0.07] transition-all duration-300"
               >
-                <stat.icon className={`w-6 h-6 ${stat.color} mx-auto mb-3`} />
-                <div className="text-3xl font-bold mb-1">{stat.value}</div>
-                <div className="text-sm text-dark-400">{stat.label}</div>
+                <stat.icon className={`w-5 h-5 ${stat.color} mx-auto mb-2`} />
+                <div className="text-2xl sm:text-3xl font-bold mb-1">{stat.value}</div>
+                <div className="text-xs text-dark-400">{stat.label}</div>
               </div>
             ))}
           </motion.div>

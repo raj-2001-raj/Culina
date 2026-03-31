@@ -8,6 +8,7 @@ import {
   ChefHat,
   Leaf,
   BarChart3,
+  Watch,
 } from 'lucide-react';
 
 const features = [
@@ -15,48 +16,48 @@ const features = [
     icon: ScanBarcode,
     title: 'Inventory Intelligence',
     description:
-      'Multi-location tracking across fridge, freezer, pantry & spice rack via barcode scanning, OCR, and voice input. Know exactly what you have, always.',
+      'Cameras in your fridge, freezer, and pantry track every item automatically. Culina sees what you have, counts quantities, and knows expiry dates — no manual entry needed.',
     gradient: 'from-culina-500 to-emerald-400',
     tag: 'Core',
   },
   {
-    icon: Brain,
-    title: 'Personalized Nutrition LLM',
+    icon: Watch,
+    title: 'Smartwatch Health Sync',
     description:
-      'An AI that remembers your taste preferences, medical constraints, dietary goals, and handles household conflict resolution. Meals everyone loves.',
-    gradient: 'from-purple-500 to-indigo-400',
+      'Connect your Apple Watch, Samsung Galaxy Watch, Garmin, or Fitbit. Culina reads your calories burned, heart rate, sleep, and activity — then adjusts your meals in real-time.',
+    gradient: 'from-purple-500 to-violet-400',
+    tag: 'New',
+  },
+  {
+    icon: Brain,
+    title: 'Personalized AI Meals',
+    description:
+      'An AI that knows your taste, health goals, what\'s in your kitchen, AND how active your day was. Meals that perfectly match your body\'s needs — automatically.',
+    gradient: 'from-amber-500 to-orange-400',
     tag: 'AI-Powered',
   },
   {
     icon: Leaf,
-    title: 'Waste Prevention Engine',
+    title: 'Zero Waste Engine',
     description:
-      'Expiry timelines, spoilage probability tracking, "use-first" ingredient ranking, and waste-risk alerts tied to actionable meal suggestions.',
-    gradient: 'from-amber-500 to-orange-400',
+      'Uses expiring items first, alerts you before food goes bad, and suggests "use-it-up" recipes. Our users waste 40% less food and save over €120/month.',
+    gradient: 'from-emerald-500 to-green-400',
     tag: 'Sustainability',
   },
   {
-    icon: ChefHat,
-    title: 'Meal Orchestration',
-    description:
-      'Weekly meal optimizer balancing cost, nutrition, prep time, and current inventory. Adaptive replanning when plans change — late meetings, missing items.',
-    gradient: 'from-rose-500 to-pink-400',
-    tag: 'Planning',
-  },
-  {
     icon: ShoppingCart,
-    title: 'Agentic Procurement',
+    title: 'Auto Grocery Ordering',
     description:
-      'Autonomous grocery ordering from local retailers. Smart substitutions, price comparison, and threshold-based auto-replenishment with full user control.',
+      'Culina compares prices across 5+ retailers, waits for deals on non-urgent items, checks your calendar for when you\'re home, and auto-orders. You approve with one tap.',
     gradient: 'from-blue-500 to-cyan-400',
-    tag: 'Coming Soon',
+    tag: 'Smart Order',
   },
   {
     icon: BarChart3,
-    title: 'Insights & ROI Reports',
+    title: 'Full Analytics Dashboard',
     description:
-      'Weekly reports on money saved, food waste avoided, carbon footprint reduced, and nutritional adherence. See the tangible impact of smart eating.',
-    gradient: 'from-teal-500 to-green-400',
+      'Track spending, nutrition, waste, macros, and health trends in one beautiful dashboard. Weekly reports show money saved, food waste prevented, and nutrition adherence.',
+    gradient: 'from-rose-500 to-pink-400',
     tag: 'Analytics',
   },
 ];
@@ -95,11 +96,11 @@ export default function Features() {
             Product Features
           </div>
           <h2 className="text-4xl sm:text-5xl font-bold tracking-tight mb-4">
-            The Complete Kitchen <span className="gradient-text">Operating System</span>
+            Everything your kitchen <span className="gradient-text">should do</span>
           </h2>
           <p className="text-dark-400 text-lg max-w-2xl mx-auto">
-            Six intelligent modules working together to transform your kitchen from 
-            a source of stress into a self-driving system.
+            Cameras watch your food. Your watch tracks your body. AI does the rest. 
+            Six intelligent modules that turn your kitchen into a self-running system.
           </p>
         </motion.div>
 

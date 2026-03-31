@@ -75,6 +75,7 @@ export default function DownloadApp() {
               'Barcode scanning',
               'Smart grocery ordering',
               'Nutrition tracking',
+              'Smartwatch sync',
               'Offline mode',
             ].map((feature) => (
               <div key={feature} className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/5">

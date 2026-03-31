@@ -12,10 +12,10 @@ import {
 const navLinks = [
   { name: 'Features', href: '#features' },
   { name: 'How It Works', href: '#how-it-works' },
+  { name: 'Wearable', href: '#wearable' },
   { name: 'Kitchen Setup', href: '#kitchen-setup' },
   { name: 'Smart Order', href: '#smart-order' },
   { name: 'Pricing', href: '#pricing' },
-  { name: 'For Investors', href: '#investors' },
 ];
 
 export default function Navbar() {
