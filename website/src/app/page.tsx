@@ -9,6 +9,7 @@ import SmartOrder from '@/components/SmartOrder';
 import ValuePropositions from '@/components/ValuePropositions';
 import Pricing from '@/components/Pricing';
 import Investors from '@/components/Investors';
+import SaltTest from '@/components/SaltTest';
 import Waitlist from '@/components/Waitlist';
 import DownloadApp from '@/components/DownloadApp';
 import Footer from '@/components/Footer';
@@ -28,6 +29,7 @@ export default function Home() {
       <ValuePropositions />
       <Pricing />
       <DownloadApp />
+      <SaltTest />
       <Investors />
       <Waitlist />
       <Footer />
