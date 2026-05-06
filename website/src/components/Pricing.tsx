@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { track } from '@vercel/analytics';
 import {
   Check,
   X,
@@ -154,6 +155,7 @@ export default function Pricing() {
 
               <a
                 href="#waitlist"
+                onClick={() => track('Clicked Pricing CTA', { plan: plan.name })}
                 className={`w-full text-center ${
                   plan.popular ? 'btn-primary' : 'btn-secondary'
                 }`}

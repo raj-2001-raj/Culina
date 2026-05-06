@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { track } from '@vercel/analytics';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
@@ -25,6 +26,7 @@ export default function Waitlist() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (email) {
+      track('Join Waitlist', { persona: persona || 'none' });
       setSubmitted(true);
     }
   };
