@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Target, CheckCircle2, ChevronRight, Lightbulb, Activity, ArrowRight } from 'lucide-react';
+import SaltTest from './SaltTest';
 
 const VPC_OVERVIEW = [
   {
@@ -99,7 +100,7 @@ export default function ValidationHub() {
 
             <div className="card border border-culina-500/20 bg-culina-950/30 p-8">
               <h3 className="text-2xl font-bold mb-4">Are we building the right thing?</h3>
-              <p className="text-dark-300 mb-6">Take our quick 3-question survey to help us validate these assumptions and shape the future of Culina.</p>
+              <p className="text-dark-300 mb-6">Take our quick 9-question survey to help us validate these assumptions and shape the future of Culina.</p>
               <button 
                 onClick={() => setIsSurveyStarted(true)}
                 className="btn-primary mx-auto"
@@ -110,64 +111,8 @@ export default function ValidationHub() {
             </div>
           </motion.div>
         ) : (
-          <div className="max-w-2xl mx-auto">
-            <AnimatePresence mode="wait">
-              {!isComplete ? (
-                <motion.div
-                  key="question"
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  className="card bg-dark-950 border border-white/10"
-                >
-                  <div className="text-sm font-medium text-culina-400 mb-6 flex items-center gap-2">
-                    <div className="px-2 py-1 rounded bg-culina-500/10">
-                      Question {currentStep + 1} of {QUESTIONS.length}
-                    </div>
-                  </div>
-                  <h3 className="text-2xl font-bold mb-8">
-                    {QUESTIONS[currentStep].text}
-                  </h3>
-                  <div className="space-y-3">
-                    {QUESTIONS[currentStep].options.map((option, idx) => (
-                      <button
-                        key={idx}
-                        onClick={() => handleAnswer(option)}
-                        className="w-full text-left p-4 rounded-xl border border-white/5 hover:border-culina-500/50 hover:bg-culina-500/5 transition-all group flex items-center justify-between"
-                      >
-                        <span className="text-dark-200 group-hover:text-white transition-colors">{option}</span>
-                        <ChevronRight className="w-5 h-5 text-dark-500 group-hover:text-culina-400 transition-colors" />
-                      </button>
-                    ))}
-                  </div>
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="success"
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="card bg-dark-950 border border-culina-500/20 text-center py-16"
-                >
-                  <div className="w-20 h-20 rounded-full bg-culina-500/20 flex items-center justify-center mx-auto mb-6">
-                    <CheckCircle2 className="w-10 h-10 text-culina-400" />
-                  </div>
-                  <h3 className="text-3xl font-bold mb-4">Thank you!</h3>
-                  <p className="text-dark-400 text-lg mb-8">
-                    Your feedback goes directly to our product team. 
-                  </p>
-                  <button 
-                    onClick={() => {
-                      setIsSurveyStarted(false);
-                      setIsComplete(false);
-                      setCurrentStep(0);
-                    }}
-                    className="btn-secondary mx-auto"
-                  >
-                    Back to Overview
-                  </button>
-                </motion.div>
-              )}
-            </AnimatePresence>
+          <div className="mx-auto w-full">
+            <SaltTest />
           </div>
         )}
       </div>

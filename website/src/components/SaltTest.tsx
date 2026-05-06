@@ -202,41 +202,7 @@ export default function SaltTest() {
   };
 
   if (!started) {
-    return (
-      <section id="salt-test" className="section-padding relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid opacity-30" />
-        <div className="relative max-w-2xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="badge mb-6">
-              <ClipboardList className="w-3.5 h-3.5" />
-              Quick Survey — 2 min
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-              Help us build the <span className="gradient-text">perfect</span> kitchen assistant
-            </h2>
-            <p className="text-dark-400 mb-8 max-w-lg mx-auto">
-              Answer 9 quick questions about your kitchen habits. Your responses
-              help us validate and shape Culina to solve real problems.
-            </p>
-            <button
-              onClick={() => setStarted(true)}
-              className="btn-primary text-lg !py-5 !px-10"
-            >
-              Start the Survey
-              <ArrowRight className="w-5 h-5" />
-            </button>
-            <p className="text-xs text-dark-600 mt-4">
-              Anonymous. No account needed. Takes about 2 minutes.
-            </p>
-          </motion.div>
-        </div>
-      </section>
-    );
+    setStarted(true);
   }
 
   if (completed) {
@@ -293,9 +259,8 @@ export default function SaltTest() {
   }
 
   return (
-    <section id="salt-test" className="section-padding relative overflow-hidden">
-      <div className="absolute inset-0 bg-grid opacity-30" />
-      <div className="relative max-w-2xl mx-auto">
+    <div className="relative overflow-hidden w-full">
+      <div className="relative max-w-2xl mx-auto w-full">
         {/* Progress Bar */}
         <div className="mb-8">
           <div className="flex items-center justify-between mb-2">
@@ -413,6 +378,6 @@ export default function SaltTest() {
           </motion.div>
         </AnimatePresence>
       </div>
-    </section>
+    </div>
   );
 }
