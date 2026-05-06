@@ -60,7 +60,7 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold text-sm mb-4">Company</h4>
             <ul className="space-y-3">
-              {['About Us', 'For Investors', 'Careers', 'Blog', 'Press'].map(
+              {['About Us', 'Careers', 'Blog', 'Press'].map(
                 (link) => (
                   <li key={link}>
                     <a
