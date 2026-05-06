@@ -3,6 +3,7 @@ import Hero from '@/components/Hero';
 import Features from '@/components/Features';
 import ProductDemo from '@/components/ProductDemo';
 import HowItWorks from '@/components/HowItWorks';
+import ValidationHub from '@/components/ValidationHub';
 import WearableIntegration from '@/components/WearableIntegration';
 import KitchenSetup from '@/components/KitchenSetup';
 import SmartOrder from '@/components/SmartOrder';
@@ -22,6 +23,7 @@ export default function Home() {
       <Hero />
       <Features />
       <HowItWorks />
+      <ValidationHub />
       <ProductDemo />
       <WearableIntegration />
       <KitchenSetup />

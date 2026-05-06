@@ -12,6 +12,7 @@ import {
 const navLinks = [
   { name: 'Features', href: '#features' },
   { name: 'How It Works', href: '#how-it-works' },
+  { name: 'Give Feedback', href: '#validation-hub' },
   { name: 'Wearable', href: '#wearable' },
   { name: 'Kitchen Setup', href: '#kitchen-setup' },
   { name: 'Smart Order', href: '#smart-order' },
