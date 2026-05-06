@@ -158,7 +158,7 @@ const questions = [
 ];
 
 export default function SaltTest() {
-  const [started, setStarted] = useState(false);
+  const [started, setStarted] = useState(true);
   const [currentQ, setCurrentQ] = useState(0);
   const [answers, setAnswers] = useState<Answer>({});
   const [completed, setCompleted] = useState(false);
@@ -200,10 +200,6 @@ export default function SaltTest() {
       setCurrentQ(currentQ - 1);
     }
   };
-
-  if (!started) {
-    setStarted(true);
-  }
 
   if (completed) {
     return (
