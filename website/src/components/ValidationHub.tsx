@@ -112,7 +112,7 @@ export default function ValidationHub() {
           </motion.div>
         ) : (
           <div className="mx-auto w-full">
-            <SaltTest />
+            <SaltTest autoStart={true} />
           </div>
         )}
       </div>
