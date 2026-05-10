@@ -19,21 +19,25 @@ export async function GET(
     const ua = req.headers.get('user-agent') ?? '';
     const device = /mobile|android|iphone|ipad/i.test(ua) ? 'mobile' : 'desktop';
 
-    // Fire-and-forget — don't let logging delay the redirect
-    fetch(webhookUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        email: 'QR_SCAN',
-        q1: params.slug,   // e.g. qr-en / qr-it
-        q2: country,       // e.g. IT, US
-        q3: device,        // mobile / desktop
-        q4: '',
-        language: code.lang,
-        source: 'qr_scan',
-        timestamp: new Date().toISOString(),
-      }),
-    }).catch(() => {});
+    // Wait for the fetch so Vercel doesn't kill the function early
+    try {
+      await fetch(webhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: 'QR_SCAN',
+          q1: params.slug,   // e.g. qr-en / qr-it
+          q2: country,       // e.g. IT, US
+          q3: device,        // mobile / desktop
+          q4: '',
+          language: code.lang,
+          source: 'qr_scan',
+          timestamp: new Date().toISOString(),
+        }),
+      });
+    } catch (e) {
+      console.error('Failed to log QR scan:', e);
+    }
   }
 
   return NextResponse.redirect(new URL(dest, req.url), { status: 302 });
