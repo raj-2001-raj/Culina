@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
-import { GoogleAnalytics } from '@next/third-parties/google';
+import Script from 'next/script';
 import { Analytics } from '@vercel/analytics/react';
 import { LanguageProvider } from '@/contexts/LanguageContext';
 import './globals.css';
+
+const GA_ID = 'G-86ZJ1NL6HT';
 
 export const metadata: Metadata = {
   title: 'Culina — The Autonomous Kitchen Intelligence Platform',
@@ -39,12 +41,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
       <body className="antialiased">
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="ga4-init" strategy="afterInteractive">{`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', '${GA_ID}');
+        `}</Script>
         <LanguageProvider>
           {children}
         </LanguageProvider>
         <Analytics />
       </body>
-      <GoogleAnalytics gaId="G-86ZJ1NL6HT" />
     </html>
   );
 }
