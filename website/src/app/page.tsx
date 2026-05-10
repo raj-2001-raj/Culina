@@ -1,14 +1,11 @@
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import Features from '@/components/Features';
-import ProductDemo from '@/components/ProductDemo';
 import HowItWorks from '@/components/HowItWorks';
-import ValidationHub from '@/components/ValidationHub';
+import ProductDemo from '@/components/ProductDemo';
 import WearableIntegration from '@/components/WearableIntegration';
 import KitchenSetup from '@/components/KitchenSetup';
 import SmartOrder from '@/components/SmartOrder';
-import ValuePropositions from '@/components/ValuePropositions';
-import Pricing from '@/components/Pricing';
 import Waitlist from '@/components/Waitlist';
 import DownloadApp from '@/components/DownloadApp';
 import Footer from '@/components/Footer';
@@ -21,13 +18,10 @@ export default function Home() {
       <Hero />
       <Features />
       <HowItWorks />
-      <ValidationHub />
       <ProductDemo />
       <WearableIntegration />
       <KitchenSetup />
       <SmartOrder />
-      <ValuePropositions />
-      <Pricing />
       <DownloadApp />
       <Waitlist />
       <Footer />

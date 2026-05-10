@@ -13,8 +13,20 @@ import {
   Watch,
   ChefHat,
 } from 'lucide-react';
+import { useLanguage } from '@/contexts/LanguageContext';
+import { track } from '@vercel/analytics';
 
 export default function Hero() {
+  const { t } = useLanguage();
+
+  const steps = [
+    { icon: Camera, label: t.hero.step1, color: 'text-blue-400', bg: 'bg-blue-500/10' },
+    { icon: Watch, label: t.hero.step2, color: 'text-purple-400', bg: 'bg-purple-500/10' },
+    { icon: Brain, label: t.hero.step3, color: 'text-amber-400', bg: 'bg-amber-500/10' },
+    { icon: ChefHat, label: t.hero.step4, color: 'text-culina-400', bg: 'bg-culina-500/10' },
+    { icon: ShoppingCart, label: t.hero.step5, color: 'text-rose-400', bg: 'bg-rose-500/10' },
+  ];
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background Effects */}
@@ -37,9 +49,7 @@ export default function Hero() {
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-8"
           >
             <Sparkles className="w-4 h-4 text-culina-400" />
-            <span className="text-sm text-dark-200">
-              AI-Powered Kitchen Intelligence — Cameras + Smartwatch + AI
-            </span>
+            <span className="text-sm text-dark-200">{t.hero.badge}</span>
           </motion.div>
 
           {/* Headline */}
@@ -49,26 +59,24 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-extrabold tracking-tight leading-[0.95] mb-6"
           >
-            Your kitchen{' '}
+            {t.hero.headline1}{' '}
             <br className="hidden sm:block" />
-            runs itself.{' '}
+            {t.hero.headline2}{' '}
             <br />
-            <span className="gradient-text">You just eat.</span>
+            <span className="gradient-text">{t.hero.headlineAccent}</span>
           </motion.h1>
 
-          {/* Subheadline — CLEAR explanation */}
+          {/* Subheadline */}
           <motion.p
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-lg sm:text-xl text-dark-300 max-w-2xl mx-auto mb-8 leading-relaxed"
           >
-            Culina puts cameras in your fridge &amp; pantry to see every item you have. 
-            It connects to your smartwatch to know how active you are. 
-            Then AI plans meals, tracks nutrition, and orders groceries — <strong className="text-white">all automatically</strong>.
+            {t.hero.subheadline}
           </motion.p>
 
-          {/* Visual Flow — shows EXACTLY what Culina does */}
+          {/* Visual Flow */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -76,19 +84,15 @@ export default function Hero() {
             className="max-w-3xl mx-auto mb-10"
           >
             <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-0">
-              {[
-                { icon: Camera, label: 'Cameras see\nyour food', color: 'text-blue-400', bg: 'bg-blue-500/10' },
-                { icon: Watch, label: 'Watch tracks\nyour health', color: 'text-purple-400', bg: 'bg-purple-500/10' },
-                { icon: Brain, label: 'AI plans\nyour meals', color: 'text-amber-400', bg: 'bg-amber-500/10' },
-                { icon: ChefHat, label: 'You cook\n& enjoy', color: 'text-culina-400', bg: 'bg-culina-500/10' },
-                { icon: ShoppingCart, label: 'Auto-orders\nwhat\'s needed', color: 'text-rose-400', bg: 'bg-rose-500/10' },
-              ].map((step, i) => (
+              {steps.map((step, i) => (
                 <div key={i} className="flex items-center gap-0">
                   <div className="flex flex-col items-center gap-2">
                     <div className={`w-14 h-14 rounded-2xl ${step.bg} flex items-center justify-center`}>
                       <step.icon className={`w-6 h-6 ${step.color}`} />
                     </div>
-                    <span className="text-[11px] text-dark-300 text-center whitespace-pre-line leading-tight">{step.label}</span>
+                    <span className="text-[11px] text-dark-300 text-center whitespace-pre-line leading-tight">
+                      {step.label}
+                    </span>
                   </div>
                   {i < 4 && (
                     <ArrowRight className="w-4 h-4 text-dark-600 mx-2 sm:mx-3 hidden sm:block" />
@@ -105,12 +109,16 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
           >
-            <a href="#waitlist" className="btn-primary text-lg !py-5 !px-10">
-              Join the Waitlist — It&apos;s Free
+            <a
+              href="#waitlist"
+              className="btn-primary text-lg !py-5 !px-10"
+              onClick={() => track('Hero CTA Clicked', { button: 'join_waitlist' })}
+            >
+              {t.hero.joinWaitlist}
               <ArrowRight className="w-5 h-5" />
             </a>
             <a href="#how-it-works" className="btn-secondary text-lg !py-5 !px-10">
-              See How It Works
+              {t.hero.seeHowItWorks}
             </a>
           </motion.div>
 
@@ -122,30 +130,10 @@ export default function Hero() {
             className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto"
           >
             {[
-              {
-                icon: TrendingDown,
-                value: '40%',
-                label: 'Less Food Waste',
-                color: 'text-culina-400',
-              },
-              {
-                icon: Zap,
-                value: '5hrs',
-                label: 'Saved per Week',
-                color: 'text-amber-400',
-              },
-              {
-                icon: ShieldCheck,
-                value: '€120',
-                label: 'Monthly Savings',
-                color: 'text-blue-400',
-              },
-              {
-                icon: Watch,
-                value: '24/7',
-                label: 'Health Sync',
-                color: 'text-purple-400',
-              },
+              { icon: TrendingDown, value: '40%', label: t.hero.stat1Label, color: 'text-culina-400' },
+              { icon: Zap, value: '5hrs', label: t.hero.stat2Label, color: 'text-amber-400' },
+              { icon: ShieldCheck, value: '€120', label: t.hero.stat3Label, color: 'text-blue-400' },
+              { icon: Watch, value: '24/7', label: t.hero.stat4Label, color: 'text-purple-400' },
             ].map((stat, i) => (
               <div
                 key={i}
