@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Target, CheckCircle2, ChevronRight, Lightbulb, Activity, ArrowRight } from 'lucide-react';
+import { Target, Lightbulb, Activity, ArrowRight } from 'lucide-react';
 import SaltTest from './SaltTest';
 
 const VPC_OVERVIEW = [

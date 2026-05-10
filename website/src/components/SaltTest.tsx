@@ -158,7 +158,7 @@ const questions = [
 ];
 
 export default function SaltTest({ autoStart = false }: { autoStart?: boolean }) {
-  const [started, setStarted] = useState(autoStart);
+  const [setStarted] = useState(autoStart);
   const [currentQ, setCurrentQ] = useState(0);
   const [answers, setAnswers] = useState<Answer>({});
   const [completed, setCompleted] = useState(false);

@@ -4,9 +4,8 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ShoppingCart, Calendar, Clock, TrendingDown, Package,
-  MapPin, Truck, DollarSign, Shield, Bell, Home,
-  ChevronDown, Check, AlertTriangle, Zap, Star,
-  BarChart3, CircleDollarSign,
+  MapPin, Truck, DollarSign, Bell, Home,
+  ChevronDown, Check, AlertTriangle, Zap,   BarChart3, CircleDollarSign,
 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 

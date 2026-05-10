@@ -5,8 +5,7 @@ import {
   ScanBarcode,
   Brain,
   ShoppingCart,
-  ChefHat,
-  Leaf,
+    Leaf,
   BarChart3,
   Watch,
 } from 'lucide-react';
