@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import { Download, Leaf } from 'lucide-react';
 
@@ -10,18 +10,28 @@ const QR_CODES = [
   {
     label: 'English',
     flag: '🇬🇧',
-    url: `${SITE}/?utm_source=qr_code&utm_medium=qr&utm_campaign=culina_launch&utm_content=en`,
+    trackingUrl: `${SITE}/api/track/qr-en`,
     color: '#22c55e',
   },
   {
     label: 'Italian',
     flag: '🇮🇹',
-    url: `${SITE}/?utm_source=qr_code&utm_medium=qr&utm_campaign=culina_launch&utm_content=it&lang=it`,
+    trackingUrl: `${SITE}/api/track/qr-it`,
     color: '#3b82f6',
   },
 ];
 
-function QRCard({ label, flag, url, color }: { label: string; flag: string; url: string; color: string }) {
+function QRCard({
+  label,
+  flag,
+  trackingUrl,
+  color,
+}: {
+  label: string;
+  flag: string;
+  trackingUrl: string;
+  color: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
 
   const download = () => {
@@ -29,7 +39,9 @@ function QRCard({ label, flag, url, color }: { label: string; flag: string; url:
     if (!svg) return;
     const clone = svg.cloneNode(true) as SVGElement;
     clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-    const blob = new Blob([new XMLSerializer().serializeToString(clone)], { type: 'image/svg+xml' });
+    const blob = new Blob([new XMLSerializer().serializeToString(clone)], {
+      type: 'image/svg+xml',
+    });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = `culina-qr-${label.toLowerCase()}.svg`;
@@ -43,15 +55,16 @@ function QRCard({ label, flag, url, color }: { label: string; flag: string; url:
       </p>
       <div ref={ref} className="p-5 bg-white rounded-2xl shadow-xl">
         <QRCodeSVG
-          value={url}
+          value={trackingUrl}
           size={220}
           bgColor="#ffffff"
           fgColor="#0a0a0a"
           level="H"
-          imageSettings={{ src: '', x: undefined, y: undefined, height: 0, width: 0, excavate: false }}
         />
       </div>
-      <p className="text-[11px] text-gray-500 text-center break-all max-w-[260px] leading-relaxed">{url}</p>
+      <p className="text-[11px] text-gray-500 text-center break-all max-w-[260px] leading-relaxed">
+        {trackingUrl}
+      </p>
       <button
         onClick={download}
         style={{ borderColor: color + '55', color }}
@@ -65,14 +78,9 @@ function QRCard({ label, flag, url, color }: { label: string; flag: string; url:
 }
 
 export default function QRPage() {
-  useEffect(() => {
-    document.title = 'Culina QR Codes';
-  }, []);
-
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white px-4 py-12">
       <div className="max-w-2xl mx-auto">
-        {/* Header */}
         <div className="flex items-center gap-3 mb-10">
           <a href="/" className="flex items-center gap-2 opacity-70 hover:opacity-100 transition-opacity">
             <div className="w-8 h-8 rounded-lg bg-emerald-500 flex items-center justify-center">
@@ -86,39 +94,37 @@ export default function QRPage() {
 
         <h1 className="text-2xl font-bold mb-2">QR Codes</h1>
         <p className="text-gray-400 text-sm mb-10">
-          Print or share these. Each scan is tracked in GA4 under{' '}
-          <code className="bg-white/10 px-1.5 py-0.5 rounded text-xs">utm_source = qr_code</code>.
-          This page is not linked anywhere on the site.
+          Every scan is recorded server-side to your Google Sheet — no JS or GA4 needed.
+          This page is not linked anywhere on the main site.
         </p>
 
-        {/* QR Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
           {QR_CODES.map((qr) => (
             <QRCard key={qr.label} {...qr} />
           ))}
         </div>
 
-        {/* Where to check stats */}
+        {/* How to check scans */}
         <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 space-y-4">
           <h2 className="font-semibold text-sm uppercase tracking-wider text-gray-400">
-            Where to check QR scan stats
+            How to check scan counts
           </h2>
           <ol className="space-y-3 text-sm text-gray-300">
             <li className="flex gap-3">
               <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
-              Open <strong className="text-white">Google Analytics 4</strong> → Reports → Acquisition → <strong className="text-white">Traffic Acquisition</strong>
+              Open your <strong className="text-white">Google Sheet</strong>
             </li>
             <li className="flex gap-3">
               <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
-              Add a filter: <code className="bg-white/10 px-1.5 rounded text-xs">Session source</code> = <code className="bg-white/10 px-1.5 rounded text-xs">qr_code</code>
+              Filter column <strong className="text-white">Source</strong> = <code className="bg-white/10 px-1.5 rounded text-xs">qr_scan</code> — each row is one scan
             </li>
             <li className="flex gap-3">
               <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
-              To split English vs Italian: look at <code className="bg-white/10 px-1.5 rounded text-xs">Session campaign content</code> — value is <code className="bg-white/10 px-1.5 rounded text-xs">en</code> or <code className="bg-white/10 px-1.5 rounded text-xs">it</code>
+              Column <strong className="text-white">Q1</strong> = <code className="bg-white/10 px-1.5 rounded text-xs">qr-en</code> or <code className="bg-white/10 px-1.5 rounded text-xs">qr-it</code> — splits by language
             </li>
             <li className="flex gap-3">
               <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
-              For <strong className="text-white">live scans</strong>: GA4 → Reports → <strong className="text-white">Realtime</strong> → scroll to "Traffic" and look for source = qr_code
+              Column <strong className="text-white">Q2</strong> = country code (IT, US, GB…), <strong className="text-white">Q3</strong> = mobile or desktop
             </li>
           </ol>
         </div>
