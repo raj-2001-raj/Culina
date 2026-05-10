@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { track } from '@vercel/analytics';
+import { gtagEvent } from '@/lib/gtag';
 
 export default function Hero() {
   const { t } = useLanguage();
@@ -112,7 +113,10 @@ export default function Hero() {
             <a
               href="#waitlist"
               className="btn-primary text-lg !py-5 !px-10"
-              onClick={() => track('Hero CTA Clicked', { button: 'join_waitlist' })}
+              onClick={() => {
+                track('Hero CTA Clicked', { button: 'join_waitlist' });
+                gtagEvent('hero_cta_click', { button: 'join_waitlist' });
+              }}
             >
               {t.hero.joinWaitlist}
               <ArrowRight className="w-5 h-5" />
@@ -130,17 +134,16 @@ export default function Hero() {
             className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto"
           >
             {[
-              { icon: TrendingDown, value: '40%', label: t.hero.stat1Label, color: 'text-culina-400' },
-              { icon: Zap, value: '5hrs', label: t.hero.stat2Label, color: 'text-amber-400' },
-              { icon: ShieldCheck, value: '€120', label: t.hero.stat3Label, color: 'text-blue-400' },
-              { icon: Watch, value: '24/7', label: t.hero.stat4Label, color: 'text-purple-400' },
+              { icon: TrendingDown, label: t.hero.stat1Label, color: 'text-culina-400' },
+              { icon: Zap, label: t.hero.stat2Label, color: 'text-amber-400' },
+              { icon: ShieldCheck, label: t.hero.stat3Label, color: 'text-blue-400' },
+              { icon: Watch, label: t.hero.stat4Label, color: 'text-purple-400' },
             ].map((stat, i) => (
               <div
                 key={i}
                 className="glass rounded-2xl p-5 text-center hover:bg-white/[0.07] transition-all duration-300"
               >
-                <stat.icon className={`w-5 h-5 ${stat.color} mx-auto mb-2`} />
-                <div className="text-2xl sm:text-3xl font-bold mb-1">{stat.value}</div>
+                <stat.icon className={`w-6 h-6 ${stat.color} mx-auto mb-2`} />
                 <div className="text-xs text-dark-400">{stat.label}</div>
               </div>
             ))}

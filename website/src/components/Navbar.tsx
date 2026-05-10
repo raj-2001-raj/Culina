@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ChevronRight, Leaf, LayoutDashboard, Globe, ChevronDown } from 'lucide-react';
+import { Menu, X, ChevronRight, Leaf, Globe, ChevronDown } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { LANGUAGES, Language } from '@/lib/translations';
 
@@ -118,15 +118,6 @@ export default function Navbar() {
               </AnimatePresence>
             </div>
 
-            {/* Dashboard Button */}
-            <a
-              href="/dashboard"
-              className="flex items-center gap-2 px-4 py-2 text-sm text-dark-300 hover:text-white rounded-xl hover:bg-white/5 border border-white/10 hover:border-white/20 transition-all duration-200"
-            >
-              <LayoutDashboard className="w-4 h-4" />
-              {t.nav.dashboard}
-            </a>
-
             {/* Join Waitlist CTA */}
             <a href="#waitlist" className="btn-primary text-sm !py-3 !px-6">
               {t.nav.joinWaitlist}
@@ -186,16 +177,6 @@ export default function Navbar() {
                   ))}
                 </div>
               </div>
-
-              {/* Mobile Dashboard */}
-              <a
-                href="/dashboard"
-                onClick={() => setIsOpen(false)}
-                className="flex items-center gap-2 px-4 py-3 text-dark-300 hover:text-white hover:bg-white/5 rounded-xl transition-all"
-              >
-                <LayoutDashboard className="w-4 h-4" />
-                {t.nav.dashboard}
-              </a>
 
               <div className="pt-4">
                 <a

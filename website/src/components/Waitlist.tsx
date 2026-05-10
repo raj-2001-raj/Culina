@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { track } from '@vercel/analytics';
+import { gtagEvent } from '@/lib/gtag';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Check, Heart, ChevronLeft } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -21,8 +22,14 @@ export default function Waitlist() {
   useEffect(() => {
     setPosition(Math.floor(Math.random() * 500) + 100);
     const params = new URLSearchParams(window.location.search);
-    const src = params.get('src');
-    if (src) setSource(src);
+    const utmSource = params.get('utm_source');
+    const utmContent = params.get('utm_content');
+    if (utmSource === 'qr_code' && utmContent) {
+      setSource(`qr-${utmContent}`);
+    } else {
+      const src = params.get('src');
+      if (src) setSource(src);
+    }
   }, []);
 
   const questions = [t.waitlist.q1, t.waitlist.q2, t.waitlist.q3, t.waitlist.q4];
@@ -31,6 +38,7 @@ export default function Waitlist() {
     const newAnswers = { ...answers, [step]: option };
     setAnswers(newAnswers);
     track('Waitlist Question Answered', { step, question: questions[step - 1].question, answer: option, language });
+    gtagEvent('waitlist_question_answered', { step, answer: option, language });
     setTimeout(() => setStep(step + 1), 300);
   };
 
@@ -39,6 +47,7 @@ export default function Waitlist() {
     if (!email) return;
     setLoading(true);
     track('Join Waitlist Clicked', { language, source });
+    gtagEvent('join_waitlist_click', { language, source });
 
     try {
       await fetch('/api/waitlist', {
@@ -62,6 +71,7 @@ export default function Waitlist() {
     }
 
     track('Waitlist Submitted', { language, source, position: String(position) });
+    gtagEvent('waitlist_submitted', { language, source });
     setSubmitted(true);
     setLoading(false);
   };
