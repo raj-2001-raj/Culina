@@ -6,8 +6,9 @@ import {
   Camera, Wifi, CheckCircle2, ChevronRight, ChevronLeft,
   Smartphone, Monitor, Box, Refrigerator, ShoppingBag,
   Eye, Zap, Shield, Star, ExternalLink, RotateCcw,
-  Move3D, ArrowRight, Check,
+  Move3D, Check,
 } from 'lucide-react';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 const partnerBrands = [
   { name: 'Wyze Cam v4', price: '$35', rating: 4.7, img: '📷', features: ['Night Vision', 'Wide Angle', 'Compact'], best: true },
@@ -16,31 +17,25 @@ const partnerBrands = [
   { name: 'Reolink E1 Zoom', price: '$45', rating: 4.6, img: '🔍', features: ['Pan & Tilt', '5MP', 'Auto Track'], best: false },
 ];
 
-const setupLocations = [
-  { id: 'fridge', label: 'Inside Fridge', icon: Refrigerator, desc: 'Track produce, dairy, leftovers', placement: 'Top shelf, angled down', tip: 'Use a magnetic mount for easy removal' },
-  { id: 'pantry', label: 'Pantry / Shelf', icon: Box, desc: 'Track dry goods, cans, snacks', placement: 'Eye-level, centered', tip: 'Ensure good lighting or use IR cam' },
-  { id: 'counter', label: 'Kitchen Counter', icon: Monitor, desc: 'Track fruit bowls, bread, daily items', placement: 'Above counter, wall-mounted', tip: 'Avoid direct sunlight on lens' },
-  { id: 'grocery', label: 'Grocery Storage', icon: ShoppingBag, desc: 'Track bulk items, bags, reserves', placement: 'Corner mount, wide angle', tip: 'Use wide-angle cam for full coverage' },
-];
-
-const setupSteps = [
-  { num: 1, title: 'Choose Your Camera', desc: 'Buy from partners or use existing' },
-  { num: 2, title: 'Select Locations', desc: 'Where to place cameras in your kitchen' },
-  { num: 3, title: 'Position & Mount', desc: '3D guided placement for optimal coverage' },
-  { num: 4, title: 'Connect to Culina', desc: 'WiFi pairing and AI calibration' },
-  { num: 5, title: 'Start Tracking', desc: 'AI begins learning your kitchen' },
-];
+const locationIcons = [Refrigerator, Box, Monitor, ShoppingBag];
 
 export default function KitchenSetup() {
   const [activeStep, setActiveStep] = useState(0);
   const [cameraChoice, setCameraChoice] = useState<'buy' | 'existing' | null>(null);
   const [selectedLocations, setSelectedLocations] = useState<string[]>(['fridge']);
   const [rotateAngle, setRotateAngle] = useState(0);
+  const { t } = useLanguage();
+  const k = t.sections.kitchenSetup;
+
+  const setupLocations = [
+    { id: 'fridge', label: 'Inside Fridge', icon: locationIcons[0], desc: 'Track produce, dairy, leftovers', placement: 'Top shelf, angled down', tip: 'Use a magnetic mount for easy removal' },
+    { id: 'pantry', label: 'Pantry / Shelf', icon: locationIcons[1], desc: 'Track dry goods, cans, snacks', placement: 'Eye-level, centered', tip: 'Ensure good lighting or use IR cam' },
+    { id: 'counter', label: 'Kitchen Counter', icon: locationIcons[2], desc: 'Track fruit bowls, bread, daily items', placement: 'Above counter, wall-mounted', tip: 'Avoid direct sunlight on lens' },
+    { id: 'grocery', label: 'Grocery Storage', icon: locationIcons[3], desc: 'Track bulk items, bags, reserves', placement: 'Corner mount, wide angle', tip: 'Use wide-angle cam for full coverage' },
+  ];
 
   const toggleLocation = (id: string) => {
-    setSelectedLocations((prev) =>
-      prev.includes(id) ? prev.filter((l) => l !== id) : [...prev, id]
-    );
+    setSelectedLocations((prev) => prev.includes(id) ? prev.filter((l) => l !== id) : [...prev, id]);
   };
 
   return (
@@ -48,24 +43,22 @@ export default function KitchenSetup() {
       <div className="absolute inset-0 bg-radial-center" />
       <div className="relative container-wide mx-auto">
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="text-center mb-12">
-          <div className="badge mb-4"><Camera className="w-3.5 h-3.5" />Kitchen Setup</div>
+          <div className="badge mb-4"><Camera className="w-3.5 h-3.5" />{k.badge}</div>
           <h2 className="text-4xl sm:text-5xl font-bold tracking-tight mb-4">
-            Set up your <span className="gradient-text">smart kitchen</span> in minutes
+            {k.heading} <span className="gradient-text">{k.headingAccent}</span>
           </h2>
-          <p className="text-dark-400 text-lg max-w-2xl mx-auto">
-            Install cameras in your fridge, pantry, and wherever you store groceries. Use our partner cameras or connect your existing ones.
-          </p>
+          <p className="text-dark-400 text-lg max-w-2xl mx-auto">{k.subheading}</p>
         </motion.div>
 
         {/* Step Progress */}
         <div className="max-w-4xl mx-auto mb-10">
           <div className="flex items-center justify-between relative">
             <div className="absolute top-5 left-0 right-0 h-0.5 bg-white/5" />
-            <div className="absolute top-5 left-0 h-0.5 bg-culina-500 transition-all duration-500" style={{ width: `${(activeStep / (setupSteps.length - 1)) * 100}%` }} />
-            {setupSteps.map((step, i) => (
+            <div className="absolute top-5 left-0 h-0.5 bg-culina-500 transition-all duration-500" style={{ width: `${(activeStep / (k.setupSteps.length - 1)) * 100}%` }} />
+            {k.setupSteps.map((step, i) => (
               <button key={i} onClick={() => setActiveStep(i)} className="relative z-10 flex flex-col items-center gap-2">
                 <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold transition-all ${i <= activeStep ? 'bg-culina-500 text-white' : 'bg-dark-800 text-dark-500 border border-white/10'}`}>
-                  {i < activeStep ? <Check className="w-4 h-4" /> : step.num}
+                  {i < activeStep ? <Check className="w-4 h-4" /> : i + 1}
                 </div>
                 <div className="text-center hidden sm:block">
                   <div className={`text-[10px] font-medium ${i <= activeStep ? 'text-culina-400' : 'text-dark-500'}`}>{step.title}</div>
@@ -78,20 +71,20 @@ export default function KitchenSetup() {
 
         <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: 0.2 }} className="max-w-5xl mx-auto">
           <AnimatePresence mode="wait">
-            {/* Step 1: Choose Camera */}
+            {/* Step 1 */}
             {activeStep === 0 && (
               <motion.div key="step1" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
                 <div className="text-center mb-8">
-                  <h3 className="text-xl font-bold mb-2">Do you have a camera already?</h3>
-                  <p className="text-sm text-dark-400">Any WiFi camera works with Culina. Or grab one from our recommended partners.</p>
+                  <h3 className="text-xl font-bold mb-2">{k.doYouHaveCamera}</h3>
+                  <p className="text-sm text-dark-400">{k.cameraSubtitle}</p>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
                   <button onClick={() => setCameraChoice('existing')} className={`p-6 rounded-2xl border text-left transition-all ${cameraChoice === 'existing' ? 'border-culina-500/40 bg-culina-500/5' : 'border-white/5 bg-white/[0.02] hover:border-white/10'}`}>
                     <div className="flex items-center gap-3 mb-3">
                       <div className="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center"><Smartphone className="w-6 h-6 text-blue-400" /></div>
                       <div>
-                        <div className="font-semibold">Use My Existing Camera</div>
-                        <div className="text-xs text-dark-400">Connect any WiFi or IP camera</div>
+                        <div className="font-semibold">{k.useExisting}</div>
+                        <div className="text-xs text-dark-400">{k.useExistingDesc}</div>
                       </div>
                     </div>
                     <div className="flex flex-wrap gap-2 mt-3">
@@ -105,8 +98,8 @@ export default function KitchenSetup() {
                     <div className="flex items-center gap-3 mb-3">
                       <div className="w-12 h-12 rounded-xl bg-culina-500/10 flex items-center justify-center"><ShoppingBag className="w-6 h-6 text-culina-400" /></div>
                       <div>
-                        <div className="font-semibold">Buy from Partner Brands</div>
-                        <div className="text-xs text-dark-400">Cameras tested and optimized for Culina</div>
+                        <div className="font-semibold">{k.buyPartner}</div>
+                        <div className="text-xs text-dark-400">{k.buyPartnerDesc}</div>
                       </div>
                     </div>
                     <div className="flex items-center gap-2 mt-3">
@@ -162,7 +155,7 @@ export default function KitchenSetup() {
               </motion.div>
             )}
 
-            {/* Step 2: Select Locations */}
+            {/* Step 2 */}
             {activeStep === 1 && (
               <motion.div key="step2" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
                 <div className="text-center mb-8">
@@ -185,9 +178,7 @@ export default function KitchenSetup() {
                           <div className="text-[10px] text-dark-500">
                             <span className="text-dark-300">Placement:</span> {loc.placement}
                           </div>
-                          <div className="text-[10px] text-culina-400/70 mt-1">
-                            💡 {loc.tip}
-                          </div>
+                          <div className="text-[10px] text-culina-400/70 mt-1">💡 {loc.tip}</div>
                         </div>
                       </div>
                     </button>
@@ -199,7 +190,7 @@ export default function KitchenSetup() {
               </motion.div>
             )}
 
-            {/* Step 3: 3D Position Guide */}
+            {/* Step 3 */}
             {activeStep === 2 && (
               <motion.div key="step3" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
                 <div className="text-center mb-8">
@@ -214,10 +205,8 @@ export default function KitchenSetup() {
                         <RotateCcw className="w-4 h-4" />
                       </button>
                     </div>
-                    {/* 3D-like kitchen visualization */}
                     <div className="relative h-64 rounded-xl bg-gradient-to-b from-dark-800/50 to-dark-900/50 border border-white/5 overflow-hidden" style={{ perspective: '800px' }}>
                       <div className="absolute inset-0 flex items-center justify-center transition-transform duration-700" style={{ transform: `rotateY(${rotateAngle}deg)` }}>
-                        {/* Fridge */}
                         <div className="absolute left-4 top-4 w-20 h-44 rounded-lg bg-gradient-to-b from-slate-600/30 to-slate-700/30 border border-white/10 p-2">
                           <div className="text-[8px] text-dark-300 text-center mb-1">Fridge</div>
                           <div className="w-full h-0.5 bg-white/10 my-1" />
@@ -233,7 +222,6 @@ export default function KitchenSetup() {
                             <div className="h-2 rounded bg-blue-500/20" />
                           </div>
                         </div>
-                        {/* Pantry */}
                         <div className="absolute right-4 top-4 w-24 h-40 rounded-lg bg-gradient-to-b from-amber-900/20 to-amber-950/20 border border-white/10 p-2">
                           <div className="text-[8px] text-dark-300 text-center mb-1">Pantry</div>
                           {selectedLocations.includes('pantry') && (
@@ -248,7 +236,6 @@ export default function KitchenSetup() {
                             ))}
                           </div>
                         </div>
-                        {/* Counter */}
                         <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-48 h-12 rounded-lg bg-gradient-to-r from-stone-700/20 to-stone-800/20 border border-white/10 flex items-center justify-center gap-2 px-3">
                           <div className="text-[8px] text-dark-300">Counter</div>
                           {selectedLocations.includes('counter') && (
@@ -263,7 +250,6 @@ export default function KitchenSetup() {
                           </div>
                         </div>
                       </div>
-                      {/* Coverage overlay */}
                       <div className="absolute inset-0 pointer-events-none">
                         {selectedLocations.map((loc, i) => (
                           <div key={loc} className="absolute w-20 h-20 rounded-full border border-culina-500/20" style={{ background: 'radial-gradient(circle, rgba(34,197,94,0.08), transparent)', top: `${20 + i * 15}%`, left: `${10 + i * 25}%` }} />
@@ -272,7 +258,6 @@ export default function KitchenSetup() {
                     </div>
                     <p className="text-[10px] text-dark-500 text-center mt-3">Click rotate to view from different angles</p>
                   </div>
-
                   <div className="space-y-3">
                     <h4 className="font-semibold text-sm">Placement Tips for Each Location</h4>
                     {setupLocations.filter((l) => selectedLocations.includes(l.id)).map((loc) => (
@@ -299,7 +284,7 @@ export default function KitchenSetup() {
               </motion.div>
             )}
 
-            {/* Step 4: Connect */}
+            {/* Step 4 */}
             {activeStep === 3 && (
               <motion.div key="step4" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
                 <div className="text-center mb-8">
@@ -326,16 +311,14 @@ export default function KitchenSetup() {
               </motion.div>
             )}
 
-            {/* Step 5: Complete */}
+            {/* Step 5 */}
             {activeStep === 4 && (
               <motion.div key="step5" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="text-center">
                 <div className="w-20 h-20 rounded-full bg-culina-500/20 flex items-center justify-center mx-auto mb-6">
                   <Zap className="w-10 h-10 text-culina-400" />
                 </div>
-                <h3 className="text-2xl font-bold mb-3">Your Smart Kitchen is Ready! 🎉</h3>
-                <p className="text-dark-400 text-sm max-w-md mx-auto mb-8">
-                  Culina AI is now learning your kitchen. Item recognition improves every day. Expect full accuracy within 48 hours.
-                </p>
+                <h3 className="text-2xl font-bold mb-3">{k.readyTitle}</h3>
+                <p className="text-dark-400 text-sm max-w-md mx-auto mb-8">{k.readySubtitle}</p>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl mx-auto">
                   {[
                     { val: selectedLocations.length.toString(), label: 'Cameras Active' },
@@ -356,10 +339,10 @@ export default function KitchenSetup() {
           {/* Navigation */}
           <div className="flex items-center justify-between mt-8">
             <button onClick={() => setActiveStep((s) => Math.max(0, s - 1))} className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium transition-all ${activeStep === 0 ? 'opacity-0 pointer-events-none' : 'bg-white/[0.05] hover:bg-white/[0.08]'}`}>
-              <ChevronLeft className="w-4 h-4" /> Back
+              <ChevronLeft className="w-4 h-4" /> {k.back}
             </button>
-            <button onClick={() => setActiveStep((s) => Math.min(setupSteps.length - 1, s + 1))} className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium transition-all ${activeStep === setupSteps.length - 1 ? 'bg-culina-500 text-white hover:bg-culina-600' : 'bg-culina-500/10 text-culina-400 hover:bg-culina-500/20'}`}>
-              {activeStep === setupSteps.length - 1 ? 'Join Waitlist' : 'Next Step'} <ChevronRight className="w-4 h-4" />
+            <button onClick={() => setActiveStep((s) => Math.min(k.setupSteps.length - 1, s + 1))} className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium transition-all ${activeStep === k.setupSteps.length - 1 ? 'bg-culina-500 text-white hover:bg-culina-600' : 'bg-culina-500/10 text-culina-400 hover:bg-culina-500/20'}`}>
+              {activeStep === k.setupSteps.length - 1 ? k.joinWaitlist : k.nextStep} <ChevronRight className="w-4 h-4" />
             </button>
           </div>
         </motion.div>
