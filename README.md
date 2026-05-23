@@ -12,7 +12,7 @@
 
 ## 🌐 Live Website
 
-**[Visit Culina →](https://culina-web-gilt.vercel.app)** *(deployed on Vercel)*
+**[Visit Culina →](https://website-gamma-vert-38.vercel.app)** *(deployed on Vercel)*
 
 ---
 
